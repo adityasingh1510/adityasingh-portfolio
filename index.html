@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Pratap Singh | Portfolio</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary-color: #1f2937; /* dark slate */
+  --secondary-color: #4f46e5; /* indigo accent */
+  --accent-color: #22d3ee; /* cyan highlight */
+  --bg-light: #f9fafb;
+  --bg-dark: #0f172a;
+  --glass-bg-light: rgba(255, 255, 255, 0.1);
+  --glass-bg-dark: rgba(255, 255, 255, 0.05);
+  --text-light: #f3f4f6;
+  --text-dark: #111827;
+}
+
+/* Global styles */
+* {margin:0; padding:0; box-sizing: border-box;}
+html {scroll-behavior: smooth;}
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  transition: 0.3s;
+}
+a {text-decoration: none; color: inherit;}
+section {padding: 80px 20px;}
+.container {max-width: 1000px; margin: auto;}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  backdrop-filter: blur(5px);
+  transition: background 0.3s, border 0.3s;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  transition: color 0.3s;
+}
+nav a {
+  margin-left: 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+  color: var(--text-dark);
+}
+nav a:hover {color: var(--secondary-color);}
+.toggle-btn {
+  background: linear-gradient(45deg, var(--secondary-color), var(--accent-color));
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s, background 0.3s;
+}
+.toggle-btn:hover {transform: scale(1.05);}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 120px 20px 60px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--primary-color);
+}
+.hero p {
+  font-size: 1.2rem;
+  color: #4b5563;
+  margin-top: 15px;
+}
+
+/* About */
+.about p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+  color: #4b5563;
+  text-align: center;
+  transition: color 0.3s;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--glass-bg-light);
+  border-radius: 15px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: transform 0.3s, box-shadow 0.3s, color 0.3s;
+}
+.glass-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+.projects h2 {text-align: center; margin-bottom: 50px;}
+
+/* Achievements & Skills */
+.achievements, .skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+/* Timeline */
+.timeline {
+  position: relative;
+  max-width: 700px;
+  margin: 50px auto;
+  padding-left: 40px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--secondary-color);
+  transition: background 0.3s;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+  padding-left: 30px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  background: var(--accent-color);
+  border-radius: 50%;
+  border: 3px solid var(--secondary-color);
+  transition: background 0.3s, border 0.3s;
+}
+
+/* Contact */
+.contact {
+  text-align: center;
+}
+.contact a {
+  color: var(--secondary-color);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.contact a:hover {color: var(--accent-color);}
+
+/* Section Headings */
+section h2 {margin-bottom: 40px; transition: color 0.3s;}
+
+/* Dark Mode */
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Header Dark Mode */
+body.dark header {
+  background: rgba(15,23,42,0.9);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+body.dark .logo {color: var(--text-light);}
+body.dark nav a {color: var(--text-light);}
+body.dark nav a:hover {color: var(--accent-color);}
+body.dark .toggle-btn {
+  background: linear-gradient(45deg, var(--accent-color), var(--secondary-color));
+  color: #fff;
+}
+
+/* Hero Dark Mode */
+body.dark .hero h1 {color: var(--text-light);}
+body.dark .hero p {color: #d1d5db;}
+
+/* About Dark Mode */
+body.dark .about p {color: #d1d5db;}
+
+/* Glass Cards Dark Mode */
+body.dark .glass-card {
+  background: var(--glass-bg-dark);
+  border-color: rgba(255,255,255,0.1);
+  color: #e5e7eb;
+}
+
+/* Timeline Dark Mode */
+body.dark .timeline::before {background: var(--secondary-color);}
+body.dark .timeline-item::before {background: var(--accent-color);}
+body.dark .timeline-item p {color: #d1d5db;}
+body.dark .timeline-item h3 {color: var(--accent-color);}
+
+/* Section Headings Dark Mode */
+body.dark section h2 {color: var(--accent-color);}
+
+/* Contact Dark Mode */
+body.dark .contact a {color: var(--accent-color);}
+body.dark .contact a:hover {color: var(--secondary-color);}
+
+@media(max-width:600px){
+  .hero h1 {font-size:2.2rem;}
+  .hero p {font-size:1rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="container">
+  <div class="logo">Aditya Pratap Singh</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#internship">Experience</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <button class="toggle-btn" onclick="toggleDarkMode()">Dark Mode</button>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero container">
+  <h1>Hi, I'm Aditya Pratap Singh</h1>
+  <p>BTech CSE Student | Aspiring Software Developer | DSA & Web Development Enthusiast</p>
+</section>
+
+<!-- About -->
+<section id="about" class="about container">
+  <h2>About Me</h2>
+  <p>
+    I’m a Computer Science Engineering student passionate about problem-solving, web development, and creating impactful digital solutions. 
+    With hands-on experience in building responsive web apps and strong practice in Data Structures & Algorithms (500+ problems solved on LeetCode), 
+    I enjoy combining clean code with creative UI designs.
+  </p>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="container">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="glass-card">
+      <h3>College Management System</h3>
+      <p>Role-based system with dashboards for Admin, Faculty, and Students. Implemented attendance, courses, and fees modules using HTML, CSS, JS with dark/light theme and localStorage support.</p>
+    </div>
+    <div class="glass-card">
+      <h3>Konvo – Connect. Chat. Chill</h3>
+      <p>Messaging platform to chat, follow, and connect with friends & communities. Shared updates, moments, and conversations in a simple social feed.</p>
+    </div>
+    <div class="glass-card">
+      <h3>Tech Daily Dose – Interactive Coding Hub</h3>
+      <p>Responsive Flask web app delivering daily coding problems, CS concepts, and tech news. Integrated APIs and a “Read More” feature for in-depth exploration.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Internship / Experience Timeline -->
+<section id="internship" class="container">
+  <h2>Internship / Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>CRMtech Internship (Selected, Not Continued)</h3>
+      <p>Selected and completed onboarding/training, but could not continue due to academic commitments. Gained exposure to CRM systems, workflow management, and teamwork practices.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Achievements -->
+<section id="achievements" class="container">
+  <h2>Achievements</h2>
+  <div class="achievements">
+    <div class="glass-card">
+      <h3>DSA Mastery</h3>
+      <p>Solved 500+ DSA problems on LeetCode.</p>
+    </div>
+    <div class="glass-card">
+      <h3>LeetCode Streak</h3>
+      <p>Earned a 200+ day streak badge on LeetCode (2025).</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills" class="container">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="glass-card"><h3>Languages</h3><p>C++, Python, JavaScript, TypeScript</p></div>
+    <div class="glass-card"><h3>Web / Backend</h3><p>HTML, CSS, Node.js, Flask, Bootstrap</p></div>
+    <div class="glass-card"><h3>Database</h3><p>MySQL</p></div>
+    <div class="glass-card"><h3>API & Design</h3><p>API Design, RESTful APIs</p></div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact container">
+  <h2>Contact</h2>
+  <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adityasingh15102003@gmail.com&su=Portfolio%20Inquiry&body=Hello%20Aditya," target="_blank">adityasingh15102003@gmail.com</a></p>
+  <p>GitHub: <a href="https://github.com/adityasingh1510" target="_blank">adityasingh1510</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/adityasingh1510/" target="_blank">adityasingh1510</a></p>
+  <p>Location: Kanpur, India</p>
+</section>
+
+<script>
+function toggleDarkMode() {
+  document.body.classList.toggle('dark');
+}
+</script>
+
+</body>
+</html>
